@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "moms-cloud-tests",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  // The page people see. Everything under /api/ goes to src/index.ts first.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // The browser Cloudflare runs the tests in.
+  "browser": { "binding": "BROWSER" },
+  "durable_objects": { "bindings": [{ "name": "RUNS", "class_name": "Run" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Run"] }],
+  // Driving a browser takes more computing time than the Free plan allows: this needs the Workers Paid plan.
+  "limits": { "cpu_ms": 300000 },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOMS test app</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><h1>MOMS test app</h1></header>
+<main>
+  <div class="note bad" id="problem" role="alert" hidden></div>
+
+  <form class="card" id="lock" hidden>
+    <h2>Enter the passcode</h2>
+    <p class="soft"><label for="passcode">Your team's passcode for this app. This isn't your Microsoft password.</label></p>
+    <div class="row"><input type="password" id="passcode" autocomplete="off" required><button class="main">Continue</button></div>
+  </form>
+
+  <form id="choose" hidden>
+    <fieldset class="card"><legend>Which site do you want to test?</legend><div class="grid" id="sites"></div></fieldset>
+    <fieldset class="card" id="roleBox" hidden><legend>Which role?</legend><div class="grid small" id="roles"></div></fieldset>
+    <div class="row end"><button class="main" id="go" disabled>Start the tests</button></div>
+  </form>
+
+  <section class="card" id="running" hidden>
+    <p class="big" id="phase" role="status"></p>
+    <div id="signIn" hidden>
+      <ol>
+        <li>Click <b>Open the sign-in window</b>. It opens MOMS in a new tab.</li>
+        <li>In that tab, click <b>Sign in with Microsoft</b> and sign in with the account you want to test, including the MFA code. You type these on Microsoft's own page. This app doesn't see or keep them.</li>
+        <li>If Microsoft asks "Stay signed in?", choose <b>No</b>.</li>
+        <li>When the MOMS menu appears, come back to this tab. The tests start by themselves.</li>
+      </ol>
+      <button type="button" class="main" id="openWindow">Open the sign-in window</button>
+      <p class="soft">If the window has stopped working, click the button again for a new one. If Microsoft shows error AADSTS50105, the account hasn't been given access to MOMS: ask your Microsoft admin.</p>
+    </div>
+    <div id="meter" hidden><div class="track" role="progressbar" aria-label="Steps finished" aria-valuemin="0" id="track"><div id="fill"></div></div><p class="soft" id="soFar"></p></div>
+    <button type="button" class="stop" id="stop">Stop</button>
+  </section>
+
+  <section id="result" hidden>
+    <article id="report"></article>
+    <div class="row"><button type="button" class="main" id="again">Test another user</button><button type="button" id="download">Download the report</button></div>
+  </section>
+</main>
+</body>
+</html>

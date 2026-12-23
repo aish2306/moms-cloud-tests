@@ -1,0 +1,2 @@
+# For trying the app on your own computer: copy this file to .dev.vars and choose your own passcode.
+APP_PASSCODE="choose-a-long-passcode"

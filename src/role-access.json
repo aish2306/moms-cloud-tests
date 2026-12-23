@@ -1,0 +1,109 @@
+{
+  "_help": "Who should have access to what. The role tests read this file, so changing a rule here changes what they expect. 'roles' = who may open the page. 'createOnly' = the page only adds or changes things, so view-only people are refused. 'buttons' = what a person with full access should see and a view-only person should not. 'needs' = only someone holding every role listed should see the button. 'record' = uses one of the made-up TST records.",
+  "source": "The developers' README and CLAUDE.md, the site's menu, and your team's decision of Dec 20 that Admin views every page. The Process Flow adds two rules: a nurse approves donors, and only a supervisor clears a batch.",
+  "confirmedBy": "",
+  "adminViewsEverything": true,
+  "toConfirm": [
+    "Nurse: is it right that a nurse can also add and edit donors, leads, forms and coolers, or only approve? Today the rules give a nurse everything a Screener has, plus approvals.",
+    "Lab Supervisor: who can clear a batch? The Process Flow says only a supervisor, but the site has no such role. Until Dec 23 the site needed Lab and Management together; now any Lab user can approve. The tests still expect Lab and Management.",
+    "Admin: should view every page (your decision, Dec 20). The site refuses Admin on nearly all of them.",
+    "Reports: both Accounting and Reports open the Reports page. Should anyone else?",
+    "Distribution: there is no way for a view-only person to see anything there, because both pages only create things."
+  ],
+  "people": [
+    { "key": "screener", "name": "Screener", "account": "test.screener", "full": ["Screener"], "view": [] },
+    { "key": "nurse", "name": "Nurse (Management)", "account": "test.nurse", "full": ["Management"], "view": [] },
+    { "key": "receiver", "name": "Receiver", "account": "test.receiver", "full": ["Receiver"], "view": [] },
+    { "key": "lab", "name": "Lab", "account": "test.lab", "full": ["Lab"], "view": [] },
+    { "key": "distribution", "name": "Distribution (Delivery)", "account": "test.distribution", "full": ["Delivery"], "view": [] },
+    { "key": "accounting", "name": "Accounting", "account": "test.accounting", "full": ["Accounting"], "view": [] },
+    { "key": "main", "name": "Main account (Screener + Receiver + Lab)", "account": "main Tech Impact account", "full": ["Screener", "Receiver", "Lab"], "view": [] },
+    { "key": "reports", "name": "Reports role only", "account": "", "full": ["Reports"], "view": [] },
+    { "key": "admin", "name": "Admin role only (Admin views everything)", "account": "", "full": ["Admin"], "view": [] },
+    { "key": "combined", "name": "Screener + Receiver (combined)", "account": "", "full": ["Screener", "Receiver"], "view": [] },
+    { "key": "labManagement", "name": "Lab + Management (can approve a batch)", "account": "", "full": ["Lab", "Management"], "view": [] },
+    { "key": "screenerView", "name": "Screener (view only)", "account": "", "full": [], "view": ["Screener"] },
+    { "key": "receiverView", "name": "Receiver (view only)", "account": "", "full": [], "view": ["Receiver"] },
+    { "key": "labView", "name": "Lab (view only)", "account": "", "full": [], "view": ["Lab"] },
+    { "key": "distributionView", "name": "Distribution (view only)", "account": "", "full": [], "view": ["Delivery"] }
+  ],
+  "areas": [
+    { "key": "home", "name": "Home", "section": "App-wide", "pages": [
+      { "name": "Home", "path": "/", "roles": "everyone" }
+    ] },
+    { "key": "donor", "name": "Donor pages", "section": "Screener", "pages": [
+      { "name": "Donor Search", "menu": "Donor Search", "path": "/screening/donors", "roles": ["Screener", "Management"],
+        "buttons": [{ "name": "+ Add Donor" }] },
+      { "name": "Donor record (TST04821)", "path": "/screening/donors/TST04821", "record": true, "roles": ["Screener", "Management"],
+        "buttons": [
+          { "name": "Edit" }, { "name": "Assign…" }, { "name": "Send to nurse" },
+          { "name": "Management Approved", "needs": ["Management"] }, { "name": "Disqualified", "needs": ["Management"] },
+          { "name": "+ Start Screening", "tab": "Screening" }, { "name": "Upload documents", "tab": "Documents" },
+          { "name": "Add deferral", "tab": "Deferrals" }, { "name": "Record", "tab": "Follow-ups" }, { "name": "Add to Pending Follow-up", "tab": "Follow-ups" }, { "name": "Record gift", "tab": "Follow-ups" },
+          { "name": "Save note", "tab": "Notes" }, { "name": "Save Donor Log", "tab": "Donor Log" }
+        ] },
+      { "name": "Donor screening (TST04821)", "path": "/screening/donors/TST04821/screening", "record": true, "roles": ["Screener", "Management"],
+        "buttons": [{ "name": "Save Draft" }, { "name": "+ Add medication" }] },
+      { "name": "Add Donor", "menu": "Add Donor", "path": "/screening/add-donor", "roles": ["Screener", "Management"], "createOnly": true,
+        "buttons": [{ "name": "Save Draft" }] }
+    ] },
+    { "key": "screening", "name": "Other Screener pages", "section": "Screener", "pages": [
+      { "name": "Donor Leads", "menu": "Donor Leads", "path": "/screening/leads", "roles": ["Screener", "Management"],
+        "buttons": [{ "name": "+ Add Lead" }, { "name": "Convert to Donor", "record": true }, { "name": "Log Call", "record": true }] },
+      { "name": "Pending Follow-up", "menu": "Pending Follow-up", "path": "/screening/follow-up", "roles": ["Screener", "Management"],
+        "buttons": [{ "name": "Send Reminders" }] },
+      { "name": "Management Approval", "menu": "Management Approval", "path": "/screening/approvals", "roles": ["Management"],
+        "buttons": [{ "name": "Management Approved", "record": true }, { "name": "Follow-up", "record": true }, { "name": "Disqualified", "record": true }] },
+      { "name": "Donation History", "menu": "Donation History", "path": "/screening/donations", "roles": ["Screener", "Management"],
+        "buttons": [{ "name": "+ Log Donation" }] },
+      { "name": "Donor Follow-up (queue)", "menu": "Donor Follow-up", "path": "/screening/queue", "roles": ["Screener", "Management"],
+        "buttons": [{ "name": "Start Next Screening" }] },
+      { "name": "Wellness Checks", "menu": "Wellness Checks", "path": "/screening/wellness", "roles": ["Screener", "Management"] },
+      { "name": "Screening Forms", "menu": "Screening Forms", "path": "/screening/forms", "roles": ["Screener", "Management"],
+        "buttons": [{ "name": "+ New Form" }] },
+      { "name": "Screening questionnaire (F-10442)", "path": "/screening/forms/F-10442", "record": true, "roles": ["Screener", "Management"],
+        "buttons": [{ "name": "Save Draft" }, { "name": "Save & Next Section" }] },
+      { "name": "Blood Test Reports", "menu": "Blood Test Reports", "path": "/screening/blood-tests", "roles": ["Screener", "Management"] },
+      { "name": "Eligibility", "menu": "Eligibility", "path": "/screening/eligibility", "roles": ["Screener", "Management"],
+        "buttons": [{ "name": "Recertify", "record": true }, { "name": "Defer Donor", "record": true }] },
+      { "name": "Cooler Check-Out", "menu": "Cooler Check-Out", "path": "/screening/coolers", "roles": ["Screener", "Management"],
+        "buttons": [{ "name": "+ Add Cooler" }] }
+    ] },
+    { "key": "receiver", "name": "Receiver pages", "section": "Receiver", "pages": [
+      { "name": "Package Search", "menu": "Package Search", "path": "/receiving/packages", "roles": ["Receiver"],
+        "buttons": [{ "name": "+ Receive Package" }, { "name": "Move", "record": true }, { "name": "Dispose", "record": true }] },
+      { "name": "Package page", "path": "/receiving/packages/TST0479011162601", "record": true, "roles": ["Receiver"] },
+      { "name": "Packages to Process", "menu": "Packages to Process", "path": "/receiving/to-process", "roles": ["Receiver"],
+        "buttons": [{ "name": "Apply suggested state" }] },
+      { "name": "Edit a package", "path": "/receiving/packages/TST0479011162601/edit", "record": true, "roles": ["Receiver"], "createOnly": true },
+      { "name": "Storage", "menu": "Storage", "path": "/receiving/storage", "roles": ["Receiver"] },
+      { "name": "Package Intake", "menu": "Package Intake", "path": "/receiving/packages/new", "roles": ["Receiver"], "createOnly": true,
+        "buttons": [{ "name": "Save package" }] },
+      { "name": "Package Intake from a donor (TST04790)", "path": "/receiving/donors/TST04790/packages/new", "record": true, "roles": ["Receiver"], "createOnly": true }
+    ] },
+    { "key": "lab", "name": "Lab pages", "section": "Lab", "pages": [
+      { "name": "Thaw", "menu": "Thaw", "path": "/lab/thaw", "roles": ["Lab"], "buttons": [{ "name": "Add to today's thaw group", "record": true }] },
+      { "name": "Blue pools", "menu": "Blue pools", "path": "/lab/blue-pools", "roles": ["Lab"] },
+      { "name": "Blue pool page (BPTEST05)", "path": "/lab/blue-pools/BPTEST05", "record": true, "roles": ["Lab"],
+        "buttons": [{ "name": "Enter analysis" }, { "name": "Discard blue pool" }] },
+      { "name": "Batches", "menu": "Batches", "path": "/lab/batches", "roles": ["Lab"], "buttons": [{ "name": "+ Create Batch" }] },
+      { "name": "Batch page (TESTB005)", "path": "/lab/batches/TESTB005", "record": true, "roles": ["Lab"], "buttons": [{ "name": "Edit" }] },
+      { "name": "Edit a batch (TESTB005)", "path": "/lab/batches/TESTB005/edit", "record": true, "roles": ["Lab"], "createOnly": true,
+        "buttons": [{ "name": "Save changes" }] },
+      { "name": "Lab samples", "menu": "Samples", "path": "/lab/samples", "roles": ["Lab"] },
+      { "name": "Batch review", "menu": "Batch review", "path": "/lab/review", "roles": ["Lab"],
+        "buttons": [{ "name": "Recommend", "record": true }, { "name": "Retest", "record": true }, { "name": "Approve / Send back", "needs": ["Lab", "Management"], "record": true }] },
+      { "name": "Discards", "menu": "Discards", "path": "/lab/discards", "roles": ["Lab"], "buttons": [{ "name": "Discard bottles" }] },
+      { "name": "Create Batch", "menu": "Create Batch", "path": "/lab/batches/new", "roles": ["Lab"], "createOnly": true, "buttons": [{ "name": "Create batch" }] }
+    ] },
+    { "key": "distribution", "name": "Distribution pages", "section": "Distribution", "pages": [
+      { "name": "New Request", "menu": "New Request", "path": "/distribution/requests/new", "roles": ["Delivery"], "createOnly": true },
+      { "name": "Ship Bottles", "menu": "Ship Bottles", "path": "/distribution/shipments/new", "roles": ["Delivery"], "createOnly": true,
+        "buttons": [{ "name": "Create shipment" }] }
+    ] },
+    { "key": "reports", "name": "Reports and Admin", "section": "Reports & Admin", "pages": [
+      { "name": "Reports", "menu": "Reports", "path": "/reports", "roles": ["Reports", "Accounting"] },
+      { "name": "Admin", "menu": "Users", "path": "/admin", "roles": ["Admin"] }
+    ] }
+  ]
+}
